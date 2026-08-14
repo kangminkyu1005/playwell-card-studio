@@ -164,62 +164,67 @@ function CardPreview({
 
   return (
     <div
-      className={`digital-card card-${option.id} ${compact ? "is-compact" : ""}`}
+      className={`digital-card card-${option.id} ${compact ? "is-compact" : ""} ${side === "back" ? "is-flipped" : ""}`}
       style={{ "--card-accent": accent } as React.CSSProperties}
       aria-label={`${option.title} ${side === "front" ? "앞면" : "뒷면"} 미리보기`}
     >
-      <div className="card-grid" aria-hidden="true" />
-      <div className="card-glow" aria-hidden="true" />
-      {side === "front" ? (
-        <div className="card-face card-front">
-          <div className="card-topline">
-            <span className="card-logo-safe"><img src="/playwell-logo.png" alt="PLAYWELL" /></span>
-            <span className="card-status"><i /> ACTIVE</span>
-          </div>
-          <div className="card-main">
-            <div className="card-avatar" aria-hidden="true">
-              {option.id === "game" ? <Bot size={compact ? 20 : 29} /> : getInitials(profile.name)}
+      <div className="card-rotator">
+        <div className="card-surface card-surface-front" aria-hidden={side === "back"}>
+          <div className="card-grid" aria-hidden="true" />
+          <div className="card-glow" aria-hidden="true" />
+          <div className="card-face card-front">
+            <div className="card-topline">
+              <span className="card-logo-safe"><img src="/playwell-logo.png" alt="PLAYWELL" /></span>
+              <span className="card-status"><i /> ACTIVE</span>
             </div>
-            <div className="card-identity">
-              <span className="card-eyebrow">{option.eyebrow}</span>
-              <strong>{profile.name || "이름을 입력하세요"}</strong>
-              <span>{profile.role || "역할을 입력하세요"}</span>
+            <div className="card-main">
+              <div className="card-avatar" aria-hidden="true">
+                {option.id === "game" ? <Bot size={compact ? 20 : 29} /> : getInitials(profile.name)}
+              </div>
+              <div className="card-identity">
+                <span className="card-eyebrow">{option.eyebrow}</span>
+                <strong>{profile.name || "이름을 입력하세요"}</strong>
+                <span>{profile.role || "역할을 입력하세요"}</span>
+              </div>
             </div>
-          </div>
-          {option.id === "game" && (
-            <div className="level-bar"><span>LV. 07</span><i><b /></i><span>72%</span></div>
-          )}
-          <div className="card-bottomline">
-            <div>
-              <span>TEAM / GROUP</span>
-              <strong>{profile.team || profile.organization || "PLAYWELL"}</strong>
+            {option.id === "game" && (
+              <div className="level-bar"><span>LV. 07</span><i><b /></i><span>72%</span></div>
+            )}
+            <div className="card-bottomline">
+              <div>
+                <span>TEAM / GROUP</span>
+                <strong>{profile.team || profile.organization || "PLAYWELL"}</strong>
+              </div>
+              <div className="card-number">
+                <span>{option.id === "competition" ? "EVENT ID" : "MEMBER ID"}</span>
+                <strong>{cardNumber}</strong>
+              </div>
             </div>
-            <div className="card-number">
-              <span>{option.id === "competition" ? "EVENT ID" : "MEMBER ID"}</span>
-              <strong>{cardNumber}</strong>
-            </div>
-          </div>
-          {option.id === "competition" && <span className="medal-mark" aria-label="대회 참가 배지"><Medal /></span>}
-          {option.id === "wallet" && <span className="wallet-chip" aria-hidden="true" />}
-        </div>
-      ) : (
-        <div className="card-face card-back">
-          <div className="back-copy">
-            <span className="card-eyebrow">MY ROBOT STORY</span>
-            <strong>{profile.intro || "나를 소개하는 한 문장을 입력하세요."}</strong>
-            <p>{profile.organization || "PLAYWELL"} · {profile.team || "ROBOTICS TEAM"}</p>
-            <div className="social-row">
-              {profile.instagram && <span><AtSign size={compact ? 11 : 14} /> Instagram</span>}
-              {profile.youtube && <span><Play size={compact ? 11 : 14} /> YouTube</span>}
-              {profile.portfolio && <span><Code2 size={compact ? 11 : 14} /> Portfolio</span>}
-            </div>
-          </div>
-          <div className="qr-panel">
-            <QRCodeSVG value={qrValue} size={compact ? 62 : 98} level="M" bgColor="#ffffff" fgColor="#001E41" marginSize={1} title="프로필 링크 QR 코드" />
-            <span>SCAN PROFILE</span>
+            {option.id === "competition" && <span className="medal-mark" aria-label="대회 참가 배지"><Medal /></span>}
+            {option.id === "wallet" && <span className="wallet-chip" aria-hidden="true" />}
           </div>
         </div>
-      )}
+        <div className="card-surface card-surface-back" aria-hidden={side === "front"}>
+          <div className="card-grid" aria-hidden="true" />
+          <div className="card-glow" aria-hidden="true" />
+          <div className="card-face card-back">
+            <div className="back-copy">
+              <span className="card-eyebrow">MY ROBOT STORY</span>
+              <strong>{profile.intro || "나를 소개하는 한 문장을 입력하세요."}</strong>
+              <p>{profile.organization || "PLAYWELL"} · {profile.team || "ROBOTICS TEAM"}</p>
+              <div className="social-row">
+                {profile.instagram && <span><AtSign size={compact ? 11 : 14} /> Instagram</span>}
+                {profile.youtube && <span><Play size={compact ? 11 : 14} /> YouTube</span>}
+                {profile.portfolio && <span><Code2 size={compact ? 11 : 14} /> Portfolio</span>}
+              </div>
+            </div>
+            <div className="qr-panel">
+              <QRCodeSVG value={qrValue} size={compact ? 62 : 98} level="M" bgColor="#ffffff" fgColor="#001E41" marginSize={1} title="프로필 링크 QR 코드" />
+              <span>SCAN PROFILE</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -486,7 +491,7 @@ export default function Home() {
             <div className="preview-canvas">
               <span className="canvas-label">{selectedOption.eyebrow}</span>
               <CardPreview option={selectedOption} profile={profile} accent={accent.value} side={previewSide} />
-              <button className="flip-button" type="button" onClick={() => setPreviewSide((side) => side === "front" ? "back" : "front")}><RotateCcw size={16} /> 카드를 눌러 뒤집어 보세요</button>
+              <button className="flip-button" type="button" onClick={() => setPreviewSide((side) => side === "front" ? "back" : "front")}><RotateCcw size={16} /> {previewSide === "front" ? "카드 뒷면 보기" : "카드 앞면 보기"}</button>
             </div>
             <button className="generate-button" type="button" onClick={createAndCopyPrompt}><Sparkles size={19} /> 제작 프롬프트 생성·복사 <ArrowRight size={18} /></button>
             <p className="autosave-note"><Check size={14} /> 이 기기에서 입력 내용이 자동으로 저장됩니다.</p>
@@ -512,7 +517,7 @@ export default function Home() {
             <button className="modal-close" type="button" onClick={() => setDetailId(null)} aria-label="상세 보기 닫기"><X /></button>
             <div className="modal-preview">
               <div className="modal-preview-head"><span>실제 적용 미리보기</span><div className="side-switch" role="group" aria-label="상세 카드 면 전환"><button type="button" className={modalSide === "front" ? "is-active" : ""} onClick={() => setModalSide("front")}>앞면</button><button type="button" className={modalSide === "back" ? "is-active" : ""} onClick={() => setModalSide("back")}>뒷면</button></div></div>
-              <div className="modal-card-stage"><CardPreview option={detailOption} profile={INITIAL_PROFILE} accent={accent.value} side={modalSide} /><button type="button" onClick={() => setModalSide((side) => side === "front" ? "back" : "front")}><RotateCcw size={15} /> 카드 뒤집기</button></div>
+              <div className="modal-card-stage"><CardPreview option={detailOption} profile={INITIAL_PROFILE} accent={accent.value} side={modalSide} /><button type="button" onClick={() => setModalSide((side) => side === "front" ? "back" : "front")}><RotateCcw size={15} /> {modalSide === "front" ? "카드 뒷면 보기" : "카드 앞면 보기"}</button></div>
             </div>
             <div className="modal-details">
               <span className="modal-icon"><detailOption.Icon /></span><span className="section-kicker">{detailOption.eyebrow}</span><h2 id="detail-title">{detailOption.title}</h2><p className="modal-description">{detailOption.description}</p>
