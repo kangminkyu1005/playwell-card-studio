@@ -289,9 +289,13 @@ a { color: inherit; text-decoration: none; }
 .prompt-checks svg { color: var(--teal); }
 .prompt-box { position: relative; width: 100%; max-width: 820px; border: 1px solid rgba(0,30,65,.14); border-radius: 20px; background: #f8faf9; overflow: hidden; box-shadow: var(--shadow-sm); }
 .prompt-box-head { display: flex; align-items: center; justify-content: space-between; min-height: 53px; padding: 0 15px 0 18px; border-bottom: 1px solid var(--line); background: var(--navy); color: #fff; }
-.prompt-box-head > div, .prompt-box-head button { display: flex; align-items: center; gap: 8px; }
-.prompt-box-head > div span { font: 750 11px/1 ui-monospace, monospace; }
-.prompt-box-head button { min-height: 34px; padding: 0 11px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(255,255,255,.1); color: #fff; font-size: 10px; font-weight: 800; cursor: pointer; }
+.prompt-file, .prompt-actions, .prompt-actions button, .prompt-actions a { display: flex; align-items: center; gap: 8px; }
+.prompt-file span { font: 750 11px/1 ui-monospace, monospace; }
+.prompt-actions { justify-content: flex-end; }
+.prompt-actions button, .prompt-actions a { justify-content: center; min-height: 34px; padding: 0 11px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(255,255,255,.1); color: #fff; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.prompt-actions button { cursor: pointer; }
+.prompt-actions .stitch-link { border-color: rgba(223,243,236,.36); background: var(--teal); }
+.prompt-actions .stitch-link:hover { background: #007865; }
 .prompt-box-head button:disabled { opacity: .4; cursor: not-allowed; }
 .prompt-box textarea { display: block; width: 100%; min-height: 440px; padding: 22px; resize: vertical; border: 0; outline: 0; background: transparent; color: #263a4e; font: 500 12px/1.75 ui-monospace, monospace; }
 .prompt-box textarea::placeholder { color: #97a3ac; }
@@ -387,6 +391,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .full-field { grid-column: auto; }
   .color-options { grid-template-columns: 1fr; }
   .editor-tabs button { gap: 4px; font-size: 10px; }
+  .prompt-box-head { align-items: stretch; flex-direction: column; gap: 10px; padding: 12px; }
+  .prompt-actions { width: 100%; }
+  .prompt-actions button, .prompt-actions a { flex: 1; }
   .prompt-box textarea { min-height: 380px; padding: 16px; }
   .privacy-note { padding: 22px 18px; }
   footer { display: flex; align-items: flex-start; min-height: 160px; flex-direction: column; gap: 18px; padding: 30px 20px; }

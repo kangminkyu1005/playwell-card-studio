@@ -9,6 +9,7 @@ import {
   Check,
   Code2,
   Copy,
+  ExternalLink,
   Gamepad2,
   IdCard,
   Medal,
@@ -522,7 +523,13 @@ export default function Home() {
       <section className={`prompt-section ${promptText ? "has-prompt" : ""}`}>
         <div className="prompt-intro" id="prompt" ref={promptRef}><span className="section-kicker">03 · READY FOR STITCH</span><h2>Stitch 제작 프롬프트가 완성됐어요</h2><p>Google Stitch AI에 붙여 넣어 카드 화면과 상호작용을 설계하세요.</p><div className="prompt-checks"><span><Check size={15} /> 기능 요구사항 반영</span><span><Check size={15} /> 학생 입력값 반영</span><span><Check size={15} /> 모바일 화면 규칙 포함</span></div></div>
         <div className="prompt-box">
-          <div className="prompt-box-head"><div><Code2 size={17} /><span>stitch-card-prompt.txt</span></div><button type="button" onClick={copyPrompt} disabled={!promptText}><Copy size={16} /> {copied ? "복사 완료!" : "다시 복사"}</button></div>
+          <div className="prompt-box-head">
+            <div className="prompt-file"><Code2 size={17} /><span>stitch-card-prompt.txt</span></div>
+            <div className="prompt-actions">
+              <button type="button" onClick={copyPrompt} disabled={!promptText}><Copy size={16} /> {copied ? "복사 완료!" : "다시 복사"}</button>
+              <a className="stitch-link" href="https://stitch.withgoogle.com/" target="_blank" rel="noopener noreferrer"><ExternalLink size={15} /> Stitch로 이동</a>
+            </div>
+          </div>
           <textarea value={promptText} onChange={(e) => setPromptText(e.target.value)} placeholder="위에서 카드를 꾸민 뒤 ‘Stitch 프롬프트 생성·복사’를 눌러주세요." aria-label="생성된 Stitch 제작 프롬프트" />
           {copied && <div className="copy-toast" role="status"><Check size={18} /> Stitch 프롬프트를 클립보드에 복사했어요.</div>}
         </div>
