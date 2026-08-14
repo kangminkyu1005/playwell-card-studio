@@ -300,8 +300,8 @@ export default function Home() {
   const [promptText, setPromptText] = useState("");
   const [copied, setCopied] = useState(false);
   const [hydrated, setHydrated] = useState(false);
-  const customizerRef = useRef<HTMLElement>(null);
-  const promptRef = useRef<HTMLElement>(null);
+  const customizerRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = CARD_OPTIONS.find((item) => item.id === selectedId) ?? CARD_OPTIONS[1];
   const detailOption = CARD_OPTIONS.find((item) => item.id === detailId) ?? null;
@@ -370,6 +370,7 @@ export default function Home() {
   const createAndCopyPrompt = async () => {
     const nextPrompt = generatePrompt(selectedOption, profile, accent.name);
     setPromptText(nextPrompt);
+    window.setTimeout(() => promptRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     try {
       await navigator.clipboard.writeText(nextPrompt);
       setCopied(true);
@@ -377,7 +378,6 @@ export default function Home() {
     } catch {
       setCopied(false);
     }
-    window.setTimeout(() => promptRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
   };
 
   const resetEditor = () => {
@@ -430,8 +430,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="gallery-section" id="gallery">
-        <div className="section-heading">
+      <section className="gallery-section">
+        <div className="section-heading" id="gallery">
           <div><span className="section-kicker">01 · DESIGN SHOWROOM</span><h2>어떤 카드가 나와 어울릴까요?</h2><p>쇼핑하듯 둘러보고, 마음에 드는 카드를 눌러 실제 적용 모습을 확인하세요.</p></div>
           <div className="filter-tabs" role="tablist" aria-label="카드 용도 필터">
             {FILTERS.map((item) => <button type="button" role="tab" aria-selected={filter === item.id} className={filter === item.id ? "is-active" : ""} onClick={() => setFilter(item.id)} key={item.id}>{item.label}</button>)}
@@ -460,8 +460,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="customizer-section" id="customizer" ref={customizerRef}>
-        <div className="section-heading customizer-title">
+      <section className="customizer-section">
+        <div className="section-heading customizer-title" id="customizer" ref={customizerRef}>
           <div><span className="section-kicker">02 · LIVE CUSTOMIZER</span><h2>선택한 카드를 내 것으로</h2><p>내용을 바꾸는 순간 오른쪽 카드에 바로 반영됩니다.</p></div>
           <button className="reset-button" type="button" onClick={resetEditor}><RotateCcw size={16} /> 처음 상태로</button>
         </div>
@@ -519,8 +519,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`prompt-section ${promptText ? "has-prompt" : ""}`} id="prompt" ref={promptRef}>
-        <div className="prompt-intro"><span className="section-kicker">03 · READY FOR STITCH</span><h2>Stitch 제작 프롬프트가 완성됐어요</h2><p>Google Stitch AI에 붙여 넣어 카드 화면과 상호작용을 설계하세요.</p><div className="prompt-checks"><span><Check size={15} /> 기능 요구사항 반영</span><span><Check size={15} /> 학생 입력값 반영</span><span><Check size={15} /> 모바일 화면 규칙 포함</span></div></div>
+      <section className={`prompt-section ${promptText ? "has-prompt" : ""}`}>
+        <div className="prompt-intro" id="prompt" ref={promptRef}><span className="section-kicker">03 · READY FOR STITCH</span><h2>Stitch 제작 프롬프트가 완성됐어요</h2><p>Google Stitch AI에 붙여 넣어 카드 화면과 상호작용을 설계하세요.</p><div className="prompt-checks"><span><Check size={15} /> 기능 요구사항 반영</span><span><Check size={15} /> 학생 입력값 반영</span><span><Check size={15} /> 모바일 화면 규칙 포함</span></div></div>
         <div className="prompt-box">
           <div className="prompt-box-head"><div><Code2 size={17} /><span>stitch-card-prompt.txt</span></div><button type="button" onClick={copyPrompt} disabled={!promptText}><Copy size={16} /> {copied ? "복사 완료!" : "다시 복사"}</button></div>
           <textarea value={promptText} onChange={(e) => setPromptText(e.target.value)} placeholder="위에서 카드를 꾸민 뒤 ‘Stitch 프롬프트 생성·복사’를 눌러주세요." aria-label="생성된 Stitch 제작 프롬프트" />
