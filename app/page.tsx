@@ -230,42 +230,62 @@ function CardPreview({
 }
 
 function generatePrompt(option: CardOption, profile: Profile, accentName: string) {
-  return `PLAYWELL 학생용 반응형 디지털 프로필 카드 웹페이지를 제작해 주세요.
+  const instagram = profile.instagram.trim();
+  const youtube = profile.youtube.trim();
+  const portfolio = profile.portfolio.trim();
+  const qrTarget = portfolio || youtube || instagram;
 
-[선택한 디자인]
+  return `Google Stitch AI에서 모바일 우선 디지털 프로필 ID 카드 웹앱의 UI와 화면 흐름을 만들어 주세요.
+
+[프로젝트 목표]
+- 학생 한 명의 소속, 팀, 역할, 자기소개와 활동 링크를 한 장의 디지털 ID 카드로 보여줍니다.
+- 정적인 이미지가 아니라 앞면·뒷면 전환과 링크 공유가 가능한 반응형 웹앱 화면으로 설계합니다.
+- 아래 학생 입력값을 예시 문구로 그대로 사용하고, 임의의 이름·연락처·카드 번호를 추가하지 마세요.
+
+[학생이 선택하고 입력한 내용]
 - 카드 유형: ${option.title} (${option.eyebrow})
-- 디자인 설명: ${option.description}
-- 추천 사용 맥락: ${option.audience}
-- 대표 색상: ${accentName}
+- 카드 표현 방식: ${option.description}
+- 사용 목적: ${option.audience}
+- 포인트 색상: ${accentName}
+- 소속: ${profile.organization.trim() || "미입력"}
+- 팀명: ${profile.team.trim() || "미입력"}
+- 이름: ${profile.name.trim() || "미입력"}
+- 역할: ${profile.role.trim() || "미입력"}
+- 한 줄 소개: ${profile.intro.trim() || "미입력"}
+- Instagram: ${instagram || "미입력 — 버튼 표시하지 않음"}
+- YouTube: ${youtube || "미입력 — 버튼 표시하지 않음"}
+- 포트폴리오: ${portfolio || "미입력 — 버튼 표시하지 않음"}
+- QR 연결 주소: ${qrTarget || "연결할 주소 없음 — 비활성 상태로 표시"}
 
-[카드에 표시할 정보]
-- 소속: ${profile.organization || "추후 입력"}
-- 팀명: ${profile.team || "추후 입력"}
-- 이름: ${profile.name || "추후 입력"}
-- 역할: ${profile.role || "추후 입력"}
-- 한 줄 소개: ${profile.intro || "추후 입력"}
-- Instagram: ${profile.instagram || "사용하지 않음"}
-- YouTube: ${profile.youtube || "사용하지 않음"}
-- 포트폴리오: ${profile.portfolio || "사용하지 않음"}
+[구성할 화면]
+1. 한 화면 안에 디지털 ID 카드와 주요 동작 버튼을 배치합니다. 첫 진입 시 카드 앞면을 보여주세요.
+2. 앞면에는 제공된 PLAYWELL 로고 이미지, 소속, 팀명, 이름, 역할을 표시합니다. 로고 파일이 없으면 교체 가능한 이미지 자리만 만들고 새 로고를 임의로 그리지 마세요.
+3. 뒷면에는 한 줄 소개, 입력된 활동 링크 버튼, 위 QR 연결 주소를 사용하는 QR 영역을 표시합니다.
+4. 카드 아래에는 ‘카드 뒤집기’, ‘링크 복사’, ‘프로필 공유’ 버튼을 배치합니다.
 
-[필수 화면과 기능]
-1. 모바일 세로 화면을 우선 설계하고 데스크톱에서도 자연스럽게 확장해 주세요.
-2. 카드 앞면에는 PLAYWELL 공식 로고, 소속, 팀명, 이름, 역할을 명확하게 배치해 주세요.
-3. 카드 뒷면에는 한 줄 소개, SNS·포트폴리오 링크, 통합 QR 코드를 배치해 주세요.
-4. 카드를 누르면 앞면과 뒷면이 부드럽게 전환되도록 구현해 주세요.
-5. QR 코드뿐 아니라 Instagram, YouTube, 포트폴리오를 직접 누를 수 있는 버튼도 제공해 주세요.
-6. 링크 복사, 프로필 공유, 화면 밝기 안내 기능을 포함해 주세요.
+[필수 상호작용]
+- 카드 자체 또는 ‘카드 뒤집기’ 버튼을 누르면 앞면과 뒷면이 부드러운 3D 회전으로 전환되어야 합니다.
+- 실제 주소가 입력된 링크 버튼만 표시하고, 누르면 해당 주소를 새 탭에서 열도록 구성합니다.
+- QR 연결 주소는 포트폴리오, YouTube, Instagram 순서로 우선 사용합니다. 주소가 하나도 없으면 QR을 만들지 말고 ‘링크 준비 중’ 상태를 보여주세요.
+- ‘링크 복사’ 실행 후에는 버튼 문구 또는 토스트로 복사 완료 상태를 보여주세요.
+- ‘프로필 공유’는 Web Share API 사용 상태와 지원하지 않는 환경의 링크 복사 대체 상태를 함께 설계합니다.
+- 로딩, 링크 없음, 복사 완료처럼 사용자가 확인해야 하는 상태를 화면에 포함합니다.
 
-[디자인 원칙]
-- 로봇·코딩을 연상시키는 회로 라인, 센서 상태, 데이터 라벨을 절제해 사용합니다.
-- PLAYWELL의 딥 네이비, 틸, 민트 계열을 기본으로 하고 선택한 대표 색상을 포인트로 사용합니다.
-- 금융 신용카드로 오해되지 않도록 ROBOT PILOT, TEAM PASS, DIGITAL PROFILE 등의 용어를 사용합니다.
-- 텍스트가 화면 밖으로 나가거나 잘리지 않도록 긴 이름과 팀명을 고려합니다.
-- 모든 버튼은 터치하기 쉽도록 최소 44px 높이를 확보하고 키보드 접근성을 지원합니다.
-- 과도한 네온, 금속 질감, 복잡한 장식은 피하고 학생용 교육 서비스에 맞는 밝고 신뢰감 있는 분위기를 유지합니다.
+[반응형·사용성]
+- 360px 너비의 모바일 화면을 기준으로 만들고 태블릿과 데스크톱에서는 카드가 과도하게 늘어나지 않도록 중앙 정렬합니다.
+- 긴 이름과 팀명에도 내용이 잘리거나 화면 밖으로 넘치지 않아야 합니다.
+- 모든 터치 버튼은 최소 44px 높이, 읽기 쉬운 대비, 명확한 포커스 상태를 갖게 합니다.
+- 금융 서비스로 오해할 수 있는 결제 기능, 카드 번호, 잔액 정보는 넣지 마세요.
 
-[수정 가능 구조]
-학생이 이름, 소속, 팀명, 역할, 소개, 링크, 대표 색상을 데이터 객체에서 쉽게 바꿀 수 있도록 구성해 주세요.`;
+[Stitch 결과물 요청]
+- 모바일 메인 화면과 데스크톱 반응형 화면을 생성해 주세요.
+- 카드 앞면, 카드 뒷면, 링크 없음, 복사 완료, 공유 대체 상태를 연결된 화면 또는 인터랙션 상태로 보여주세요.
+- 학생이 이름, 소속, 팀명, 역할, 소개, 링크, 포인트 색상을 나중에 쉽게 교체할 수 있는 구조로 정리해 주세요.
+- 로그인, 관리자 대시보드, 쇼핑 기능, 불필요한 소개 섹션은 추가하지 마세요.
+
+[시각 표현 범위]
+- 선택한 카드 유형과 포인트 색상을 바탕으로 로봇·코딩 활동을 알아볼 수 있는 디지털 ID로 표현합니다.
+- 특정 서비스 전용 디자인 스킬, 내부 디자인 시스템, 외부에서 접근할 수 없는 지침은 참조하지 마세요.`;
 }
 
 export default function Home() {
@@ -386,13 +406,13 @@ export default function Home() {
         <div className="hero-copy">
           <span className="section-kicker"><Sparkles size={16} /> PLAYWELL DIGITAL ID LAB</span>
           <h1>나를 표현하는<br /><em>디지털 카드</em>를<br />골라보세요</h1>
-          <p>완성도 높은 카드 디자인을 둘러보고, 내 정보를 실시간으로 적용한 뒤 제작에 바로 사용할 프롬프트를 완성합니다.</p>
+          <p>완성도 높은 카드 디자인을 둘러보고, 내 정보를 실시간으로 적용한 뒤 Stitch AI에서 화면 제작에 바로 사용할 프롬프트를 완성합니다.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#gallery">카드 둘러보기 <ArrowRight size={18} /></a>
             <a className="text-button" href="#how">어떻게 만드나요?</a>
           </div>
           <div className="hero-steps" id="how">
-            <span><b>01</b> 디자인 선택</span><i /><span><b>02</b> 실시간 꾸미기</span><i /><span><b>03</b> 프롬프트 복사</span>
+            <span><b>01</b> 디자인 선택</span><i /><span><b>02</b> 실시간 꾸미기</span><i /><span><b>03</b> Stitch 프롬프트</span>
           </div>
         </div>
         <div className="hero-stage" aria-label="로봇 파일럿 카드 예시">
@@ -493,18 +513,18 @@ export default function Home() {
               <CardPreview option={selectedOption} profile={profile} accent={accent.value} side={previewSide} />
               <button className="flip-button" type="button" onClick={() => setPreviewSide((side) => side === "front" ? "back" : "front")}><RotateCcw size={16} /> {previewSide === "front" ? "카드 뒷면 보기" : "카드 앞면 보기"}</button>
             </div>
-            <button className="generate-button" type="button" onClick={createAndCopyPrompt}><Sparkles size={19} /> 제작 프롬프트 생성·복사 <ArrowRight size={18} /></button>
+            <button className="generate-button" type="button" onClick={createAndCopyPrompt}><Sparkles size={19} /> Stitch 프롬프트 생성·복사 <ArrowRight size={18} /></button>
             <p className="autosave-note"><Check size={14} /> 이 기기에서 입력 내용이 자동으로 저장됩니다.</p>
           </aside>
         </div>
       </section>
 
       <section className={`prompt-section ${promptText ? "has-prompt" : ""}`} id="prompt" ref={promptRef}>
-        <div className="prompt-intro"><span className="section-kicker">03 · READY TO CREATE</span><h2>제작 프롬프트가 완성됐어요</h2><p>필요한 내용을 직접 수정한 후 원하는 제작 도구에 붙여 넣으세요.</p><div className="prompt-checks"><span><Check size={15} /> 선택 디자인 반영</span><span><Check size={15} /> 학생 정보 반영</span><span><Check size={15} /> 반응형 규칙 포함</span></div></div>
+        <div className="prompt-intro"><span className="section-kicker">03 · READY FOR STITCH</span><h2>Stitch 제작 프롬프트가 완성됐어요</h2><p>Google Stitch AI에 붙여 넣어 카드 화면과 상호작용을 설계하세요.</p><div className="prompt-checks"><span><Check size={15} /> 기능 요구사항 반영</span><span><Check size={15} /> 학생 입력값 반영</span><span><Check size={15} /> 모바일 화면 규칙 포함</span></div></div>
         <div className="prompt-box">
-          <div className="prompt-box-head"><div><Code2 size={17} /><span>card-prompt.txt</span></div><button type="button" onClick={copyPrompt} disabled={!promptText}><Copy size={16} /> {copied ? "복사 완료!" : "다시 복사"}</button></div>
-          <textarea value={promptText} onChange={(e) => setPromptText(e.target.value)} placeholder="위에서 카드를 꾸민 뒤 ‘제작 프롬프트 생성·복사’를 눌러주세요." aria-label="생성된 제작 프롬프트" />
-          {copied && <div className="copy-toast" role="status"><Check size={18} /> 프롬프트를 클립보드에 복사했어요.</div>}
+          <div className="prompt-box-head"><div><Code2 size={17} /><span>stitch-card-prompt.txt</span></div><button type="button" onClick={copyPrompt} disabled={!promptText}><Copy size={16} /> {copied ? "복사 완료!" : "다시 복사"}</button></div>
+          <textarea value={promptText} onChange={(e) => setPromptText(e.target.value)} placeholder="위에서 카드를 꾸민 뒤 ‘Stitch 프롬프트 생성·복사’를 눌러주세요." aria-label="생성된 Stitch 제작 프롬프트" />
+          {copied && <div className="copy-toast" role="status"><Check size={18} /> Stitch 프롬프트를 클립보드에 복사했어요.</div>}
         </div>
       </section>
 
